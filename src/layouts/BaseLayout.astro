@@ -1,0 +1,50 @@
+---
+import "../styles/global.css";
+import { SITE } from "../consts";
+
+const { title, description } = Astro.props as {
+  title?: string;
+  description?: string;
+};
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.title}`;
+---
+
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? SITE.tagline} />
+    <meta name="color-scheme" content="dark" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到主要內容</a>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href={`${Astro.base}`}>
+          <strong>{SITE.name}</strong>
+          <span>{SITE.tagline}</span>
+        </a>
+        <nav class="nav-links" aria-label="主導覽">
+          <a class="pill" href={`${Astro.base}`}>首頁</a>
+          <a class="pill" href={`${Astro.base}projects/`}>作品</a>
+          <a class="pill" href={`${Astro.base}about/`}>關於我</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <small>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</small>
+      </div>
+    </footer>
+  </body>
+</html>
+

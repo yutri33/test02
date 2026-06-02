@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { categoryLabel } from "../consts";
+
+const { project } = Astro.props as { project: CollectionEntry<"projects"> };
+---
+
+<article class="card project card-pad">
+  <div class="meta">
+    <span class="tag">{categoryLabel(project.data.category)}</span>
+    <span class="tag">{project.data.createdAt}</span>
+    {project.data.tools?.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+  </div>
+
+  <div>
+    <h3>
+      <a href={`${Astro.base}projects/${project.slug}/`}>{project.data.title}</a>
+    </h3>
+    <p>{project.data.summary}</p>
+  </div>
+</article>
+

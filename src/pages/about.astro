@@ -1,0 +1,51 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+---
+
+<BaseLayout title="關於我">
+  <section class="two-col">
+    <aside class="card card-pad side">
+      <div class="meta" style="margin-bottom:10px;">
+        <span class="tag">About</span>
+        <span class="tag">{SITE.location}</span>
+      </div>
+      <div class="list">
+        <a class="pill" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a class="pill" href={`${Astro.base}projects/`}>作品列表</a>
+      </div>
+    </aside>
+
+    <article class="card card-pad">
+      <h1 class="title" style="font-size:22px;">{SITE.name}</h1>
+      <p class="subtitle">
+        這裡放你的自我介紹、求職目標、擅長的技術與合作方式。整體風格走專業精簡，所以建議用短段落與條列。
+      </p>
+
+      <div class="hr"></div>
+
+      <div class="section" style="margin-top:0;">
+        <h2>我能提供</h2>
+        <div class="grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="card card-pad" style="box-shadow:none;">
+            <h3 style="margin:0 0 6px; font-size:14px;">遊戲程式</h3>
+            <p class="subtitle">玩法系統、工具鏈、效能分析、跨平台整合。</p>
+          </div>
+          <div class="card card-pad" style="box-shadow:none;">
+            <h3 style="margin:0 0 6px; font-size:14px;">3D / 動畫</h3>
+            <p class="subtitle">資產管線、動畫整合、表現優化。</p>
+          </div>
+          <div class="card card-pad" style="box-shadow:none;">
+            <h3 style="margin:0 0 6px; font-size:14px;">遊戲企劃</h3>
+            <p class="subtitle">系統設計、數值框架、關卡流程、文件化。</p>
+          </div>
+          <div class="card card-pad" style="box-shadow:none;">
+            <h3 style="margin:0 0 6px; font-size:14px;">插畫</h3>
+            <p class="subtitle">概念草圖、角色/道具設計、視覺風格整合。</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+</BaseLayout>
+
